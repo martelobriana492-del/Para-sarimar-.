@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Sarimar ❤️‍🔥</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at top, #50101c, #16070c 65%, #050304);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #f5c66d;
+  font-size: 32px;
+  text-shadow: 0 0 15px #a72a32;
+}
+
+.subtitle {
+  color: #f5d9d9;
+  font-size: 17px;
+}
+
+.rose {
+  font-size: 110px;
+  cursor: pointer;
+  filter: drop-shadow(0 0 20px #c90032);
+  animation: floating 2s infinite ease-in-out;
+  transition: transform 1s;
+  margin: 25px;
+}
+
+.rose:hover {
+  transform: scale(1.15);
+}
+
+@keyframes floating {
+  50% { transform: translateY(-12px); }
+}
+
+button {
+  background: linear-gradient(135deg, #a80d2e, #e5a844);
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 18px #9c263c;
+}
+
+.letter {
+  display: none;
+  max-width: 450px;
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid #bd8b50;
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 25px;
+  animation: appear 2s ease;
+  line-height: 1.8;
+  box-shadow: 0 0 25px #6c1725;
+}
+
+.letter h2 {
+  color: #f2c477;
+}
+
+.heart {
+  font-size: 45px;
+  margin-top: 15px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  color: #d92745;
+  font-size: 20px;
+  pointer-events: none;
+  animation: fall linear forwards;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Para Sarimar ❤️‍🔥</h1>
+
+  <p class="subtitle">
+    Tengo una pequeña sorpresa para ti...
+  </p>
+
+  <div class="rose" id="rose" onclick="bloom()">
+    🌹
+  </div>
+
+  <p id="instruction">
+    Toca la rosa para descubrir tu sorpresa.
+  </p>
+
+  <button id="button" onclick="bloom()">
+    Abrir mi sorpresa ❤️‍🔥
+  </button>
+
+  <div class="letter" id="letter">
+
+    <h2>Para ti, Sarimar 🌹</h2>
+
+    <p>
+      No sé qué nombre ponerle a esto que está
+      pasando entre nosotros, pero sí sé que me
+      gusta tenerte en mis días.
+    </p>
+
+    <p>
+      Hay personas que llegan sin avisar y,
+      poco a poco, se convierten en alguien
+      especial. Tú eres una de ellas.
+    </p>
+
+    <p>
+      Hoy quería regalarte algo bonito,
+      porque mereces saber lo especial
+      que eres para mí.
+    </p>
+
+    <p>
+      Espero que sigamos descubriendo
+      cosas bonitas juntos.
+    </p>
+
+    <div class="heart">❤️‍🔥</div>
+
+    <p>
+      Con cariño,<br>
+      <strong>Mathias</strong>
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+
+let opened = false;
+
+function bloom() {
+  if (opened) return;
+
+  opened = true;
+
+  document.getElementById("rose").style.transform = "scale(1.5)";
+  document.getElementById("rose").style.filter =
+    "drop-shadow(0 0 35px #ff1744)";
+
+  document.getElementById("instruction").classList.add("hidden");
+  document.getElementById("button").classList.add("hidden");
+
+  setTimeout(() => {
+    document.getElementById("letter").style.display = "block";
+  }, 900);
+
+  for (let i = 0; i < 35; i++) {
+    setTimeout(createPetal, i * 120);
+  }
+}
+
+function createPetal() {
+  const petal = document.createElement("div");
+
+  petal.className = "petal";
+  petal.innerHTML = Math.random() > 0.5 ? "🌹" : "🌸";
+
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 9000);
+}
+
+</script>
+
+</body>
+</html>
